@@ -1,0 +1,112 @@
+[
+  {
+    "post_title": "Cabinet Secretary, Government of India",
+    "jurisdiction_name": "India",
+    "officer_name": "[SAMPLE] Arvind Menon",
+    "education_summary": "Illustrative record -- e.g. M.A. Public Administration; IAS batch year would appear here in a real Civil List entry.",
+    "tenure_start": "2023-08-30",
+    "source_url": "https://dopt.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder officer, not a real DoPT Civil List record. This sandbox has no network access to dopt.gov.in; replace via a real Civil List download to populate the actual current officeholder."
+  },
+  {
+    "post_title": "Chief Secretary, Maharashtra",
+    "jurisdiction_name": "Maharashtra",
+    "officer_name": "[SAMPLE] Sunita Rane",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2024-01-15",
+    "source_url": "https://gad.maharashtra.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "Chief Secretary, Karnataka",
+    "jurisdiction_name": "Karnataka",
+    "officer_name": "[SAMPLE] Prakash Hegde",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2023-11-01",
+    "source_url": "https://dpar.karnataka.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "District Magistrate & Collector, Pune",
+    "jurisdiction_name": "Pune",
+    "officer_name": "[SAMPLE] Deepak Joshi",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2024-06-01",
+    "source_url": "https://pune.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "Deputy Commissioner, Bengaluru Urban",
+    "jurisdiction_name": "Bengaluru Urban",
+    "officer_name": "[SAMPLE] Lakshmi Iyer",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2024-03-20",
+    "source_url": "https://bengaluruurban.karnataka.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "Sub-Divisional Magistrate, Haveli",
+    "jurisdiction_name": "Haveli Taluka",
+    "officer_name": "[SAMPLE] Neha Kulkarni",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2025-02-10",
+    "source_url": "https://pune.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "Block Development Officer, Mann Gram Panchayat",
+    "jurisdiction_name": "Mann Gram Panchayat",
+    "officer_name": "[SAMPLE] Ramesh Pawar",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2025-01-05",
+    "source_url": "https://pune.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "Municipal Commissioner, Pune Municipal Corporation",
+    "jurisdiction_name": "Pune Municipal Corporation",
+    "officer_name": "[SAMPLE] Vikram Salunkhe",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2024-09-12",
+    "source_url": "https://pmc.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "Ward Officer, Ward 5 PMC",
+    "jurisdiction_name": "Ward 5, Pune Municipal Corporation",
+    "officer_name": "[SAMPLE] Snehal Bhosale",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2025-04-01",
+    "source_url": "https://pmc.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "Director General of Police, Maharashtra",
+    "jurisdiction_name": "Maharashtra",
+    "officer_name": "[SAMPLE] Ajay Deshpande",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2023-12-01",
+    "source_url": "https://mahapolice.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  },
+  {
+    "post_title": "Superintendent of Police, Pune (Rural)",
+    "jurisdiction_name": "Pune",
+    "officer_name": "[SAMPLE] Farid Shaikh",
+    "education_summary": "Illustrative record.",
+    "tenure_start": "2024-07-19",
+    "source_url": "https://mahapolice.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: placeholder, not a verified current officeholder."
+  }
+]

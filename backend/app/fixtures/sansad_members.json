@@ -1,0 +1,32 @@
+[
+  {
+    "post_title": "Prime Minister of India",
+    "jurisdiction_name": "India",
+    "member_name": "[SAMPLE] Rajendra Bakshi",
+    "party_name": "[Sample Party A]",
+    "party_abbreviation": "SPA",
+    "source_url": "https://sansad.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder name and party, not a real officeholder. This sandbox has no network access to sansad.in; replace via a real member-directory fetch."
+  },
+  {
+    "post_title": "Union Minister of Home Affairs",
+    "jurisdiction_name": "India",
+    "member_name": "[SAMPLE] Meera Chandran",
+    "party_name": "[Sample Party A]",
+    "party_abbreviation": "SPA",
+    "source_url": "https://sansad.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder."
+  },
+  {
+    "post_title": "Member of Parliament (Lok Sabha), Pune",
+    "jurisdiction_name": "Pune Lok Sabha Constituency",
+    "member_name": "[SAMPLE] Girish Thackeray",
+    "party_name": "[Sample Party B]",
+    "party_abbreviation": "SPB",
+    "source_url": "https://sansad.in/ls",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder."
+  }
+]

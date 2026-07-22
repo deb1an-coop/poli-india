@@ -1,0 +1,31 @@
+[
+  {
+    "post_title": "Mayor, Pune Municipal Corporation",
+    "jurisdiction_name": "Pune Municipal Corporation",
+    "member_name": "[SAMPLE] Rohini Kale",
+    "party_name": "[Sample Party B]",
+    "party_abbreviation": "SPB",
+    "source_url": "https://pmc.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder. This sandbox has no network access to pmc.gov.in."
+  },
+  {
+    "post_title": "Corporator, Ward 5 PMC",
+    "jurisdiction_name": "Ward 5, Pune Municipal Corporation",
+    "member_name": "[SAMPLE] Sandeep More",
+    "party_name": "[Sample Party B]",
+    "party_abbreviation": "SPB",
+    "source_url": "https://pmc.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder."
+  },
+  {
+    "post_title": "Sarpanch, Mann Gram Panchayat",
+    "jurisdiction_name": "Mann Gram Panchayat",
+    "member_name": "[SAMPLE] Kavita Shinde",
+    "party_name": null,
+    "source_url": "https://pune.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder. Panchayat elections in most states are formally non-partisan (no party symbol), reflected here as a null affiliation rather than omitted."
+  }
+]
