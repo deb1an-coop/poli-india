@@ -7,3 +7,4 @@ rapidfuzz==3.10.1
 httpx==0.28.1
 diskcache==5.6.3
 python-multipart==0.0.20
+psycopg2-binary==2.9.10

@@ -61,6 +61,7 @@ docs/
   DATA_SCHEMA.md    the data model, documented
   CONNECTORS.md     each ingestion connector, its real source, and how to go live
   GUARDRAILS.md     privacy/legal guardrails, DPDP Act 2023 notes, correction policy
+  DEPLOYMENT.md     deploying backend to Railway + frontend to Vercel
 ```
 
 ## Quickstart
