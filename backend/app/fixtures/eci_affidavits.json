@@ -1,0 +1,31 @@
+[
+  {
+    "candidate_name": "[SAMPLE] Girish Thackeray",
+    "election_year": 2024,
+    "election_type": "Lok Sabha General Election",
+    "constituency_name": "Pune",
+    "education_declared": "Illustrative: B.Com, University of Pune (self-declared on affidavit, not independently verified)",
+    "total_assets_declared": "Illustrative figure only -- e.g. Rs 3,20,00,000",
+    "total_liabilities_declared": "Illustrative figure only -- e.g. Rs 45,00,000",
+    "criminal_cases_declared": [
+      {
+        "case_description": "Illustrative placeholder entry -- real affidavits list IPC sections, court, and case status verbatim from the candidate's declaration.",
+        "ipc_sections": "N/A (sample record)",
+        "court": "N/A (sample record)",
+        "status": "N/A (sample record)"
+      }
+    ],
+    "affidavit_source_url": "https://affidavit.eci.gov.in"
+  },
+  {
+    "candidate_name": "[SAMPLE] Chetan Oak",
+    "election_year": 2024,
+    "election_type": "Maharashtra Legislative Assembly Election",
+    "constituency_name": "Kothrud",
+    "education_declared": "Illustrative: M.A. Political Science (self-declared on affidavit, not independently verified)",
+    "total_assets_declared": "Illustrative figure only -- e.g. Rs 1,10,00,000",
+    "total_liabilities_declared": "Illustrative figure only -- e.g. Rs 8,00,000",
+    "criminal_cases_declared": [],
+    "affidavit_source_url": "https://affidavit.eci.gov.in"
+  }
+]

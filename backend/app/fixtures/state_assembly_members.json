@@ -1,0 +1,42 @@
+[
+  {
+    "post_title": "Chief Minister, Maharashtra",
+    "jurisdiction_name": "Maharashtra",
+    "member_name": "[SAMPLE] Vasant Gaikwad",
+    "party_name": "[Sample Party B]",
+    "party_abbreviation": "SPB",
+    "source_url": "https://mahavidhansabha.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder. This sandbox has no network access to state assembly sites."
+  },
+  {
+    "post_title": "Maharashtra Minister of Revenue",
+    "jurisdiction_name": "Maharashtra",
+    "member_name": "[SAMPLE] Ashwini Patil",
+    "party_name": "[Sample Party B]",
+    "party_abbreviation": "SPB",
+    "source_url": "https://mahavidhansabha.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder."
+  },
+  {
+    "post_title": "Member of Legislative Assembly, Kothrud",
+    "jurisdiction_name": "Kothrud Assembly Constituency",
+    "member_name": "[SAMPLE] Chetan Oak",
+    "party_name": "[Sample Party B]",
+    "party_abbreviation": "SPB",
+    "source_url": "https://mahavidhansabha.gov.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder."
+  },
+  {
+    "post_title": "Chief Minister, Karnataka",
+    "jurisdiction_name": "Karnataka",
+    "member_name": "[SAMPLE] Manjunath Gowda",
+    "party_name": "[Sample Party A]",
+    "party_abbreviation": "SPA",
+    "source_url": "https://kla.kar.nic.in",
+    "confidence": "seed_demo",
+    "provenance_notes": "SAMPLE DATA: fictional placeholder, not a real officeholder."
+  }
+]
