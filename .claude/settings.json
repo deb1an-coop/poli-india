@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // .tool_response.filePath // empty' | { read -r f; case \"$f\" in *frontend/src/*.ts|*frontend/src/*.tsx) [ -x frontend/node_modules/.bin/oxlint ] && (cd frontend && node_modules/.bin/oxlint \"$f\") ;; esac; } || true"
+          }
+        ]
+      }
+    ]
+  }
+}

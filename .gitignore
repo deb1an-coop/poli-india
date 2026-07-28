@@ -16,3 +16,7 @@ frontend/.vite/
 # Editors / OS
 .DS_Store
 *.pyc
+
+# Claude Code
+CLAUDE.local.md
+.playwright-mcp/
