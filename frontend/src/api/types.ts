@@ -123,3 +123,17 @@ export interface GeoLookup {
 }
 
 export type TreeType = "administrative" | "political";
+
+export interface DistrictFeatureProperties {
+  jurisdiction_id: number;
+  name: string;
+  state_name: string;
+  administrative_post_count: number;
+  political_post_count: number;
+  centroid_lat: number | null;
+  centroid_lon: number | null;
+}
+
+export type DistrictFeature = GeoJSON.Feature<GeoJSON.Geometry, DistrictFeatureProperties>;
+
+export type DistrictsGeoJSON = GeoJSON.FeatureCollection<GeoJSON.Geometry, DistrictFeatureProperties>;

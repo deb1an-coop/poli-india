@@ -20,6 +20,9 @@ from __future__ import annotations
 
 from sqlalchemy.orm import Session
 
+from app.connectors.nationwide_synthetic import UT_HEAD_TITLES
+from app.models.jurisdiction import Jurisdiction
+from app.models.post import Post
 from app.services.hierarchy import ensure_jurisdiction, ensure_post
 
 
@@ -123,5 +126,79 @@ def build_structure(db: Session) -> None:
         reports_to=mayor_pmc, edge_label="represents_within",
     )
     ensure_post(db, "Sarpanch, Mann Gram Panchayat", "political", gram_panchayat, reports_to=None)
+
+    db.commit()
+
+
+def build_nationwide_structure(db: Session) -> None:
+    """Extends the administrative + political Post skeleton to every
+    state/UT and district, beyond the Maharashtra/Karnataka/Pune/Bengaluru
+    Urban demo above. Must run after app.services.seed_geo.load_all_districts
+    (which creates the state/district Jurisdiction rows this reads) and after
+    build_structure (whose Cabinet Secretary/Chief Secretary/DGP posts this
+    reuses via ensure_post's title-based dedupe rather than duplicating them).
+
+    Skips creating a generic "District Collector"/"Superintendent of Police"
+    post for any district that already has a hand-authored post of that
+    cadre -- so Pune keeps "District Magistrate & Collector, Pune" and
+    Bengaluru Urban keeps "Deputy Commissioner, Bengaluru Urban" instead of
+    getting a second, differently-titled admin head.
+    """
+    india = ensure_jurisdiction(db, "India", "national")
+    cabinet_secretary = ensure_post(db, "Cabinet Secretary, Government of India", "administrative", india, cadre="IAS")
+
+    states = db.query(Jurisdiction).filter(Jurisdiction.level == "state").order_by(Jurisdiction.name).all()
+
+    for state in states:
+        head_title = UT_HEAD_TITLES.get(state.name)
+
+        chief_secretary = ensure_post(
+            db, f"Chief Secretary, {state.name}", "administrative", state, cadre="IAS",
+            reports_to=cabinet_secretary,
+        )
+        ensure_post(
+            db, f"Director General of Police, {state.name}", "administrative", state, cadre="IPS",
+            reports_to=chief_secretary, edge_label="coordinates_with",
+        )
+        if head_title:
+            ensure_post(
+                db, f"{head_title}, {state.name}", "administrative", state, cadre="not_applicable",
+                reports_to=cabinet_secretary, edge_label="coordinates_with",
+            )
+        else:
+            ensure_post(db, f"Chief Minister, {state.name}", "political", state)
+
+        districts = (
+            db.query(Jurisdiction)
+            .filter(Jurisdiction.level == "district", Jurisdiction.parent_id == state.id)
+            .order_by(Jurisdiction.name)
+            .all()
+        )
+        for district in districts:
+            has_ias_post = (
+                db.query(Post)
+                .filter(Post.jurisdiction_id == district.id, Post.tree_type == "administrative", Post.cadre == "IAS")
+                .first()
+            )
+            if not has_ias_post:
+                ensure_post(
+                    db, f"District Collector, {district.name}", "administrative", district, cadre="IAS",
+                    reports_to=chief_secretary,
+                )
+            has_ips_post = (
+                db.query(Post)
+                .filter(Post.jurisdiction_id == district.id, Post.tree_type == "administrative", Post.cadre == "IPS")
+                .first()
+            )
+            if not has_ips_post:
+                dgp = (
+                    db.query(Post)
+                    .filter(Post.title == f"Director General of Police, {state.name}", Post.tree_type == "administrative")
+                    .first()
+                )
+                ensure_post(
+                    db, f"Superintendent of Police, {district.name}", "administrative", district, cadre="IPS",
+                    reports_to=dgp,
+                )
 
     db.commit()

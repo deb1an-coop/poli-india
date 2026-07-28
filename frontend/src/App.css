@@ -80,6 +80,28 @@
   border-left: none;
 }
 
+.view-toggle button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  color: var(--text-muted);
+}
+
+.view-toggle button.active {
+  background: var(--admin-bg);
+  color: var(--admin);
+  border-color: var(--admin);
+}
+
+.view-toggle button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.view-toggle button:last-child {
+  border-radius: 0 6px 6px 0;
+  border-left: none;
+}
+
 .app__breadcrumb {
   font-size: 13px;
   color: var(--text-muted);
@@ -93,6 +115,12 @@
 }
 
 .graph-view {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+.map-view {
   flex: 1;
   min-width: 0;
   position: relative;

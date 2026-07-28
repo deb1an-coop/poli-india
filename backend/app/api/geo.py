@@ -2,10 +2,15 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
-from app.schemas.schemas import GeoLookupOut, JurisdictionOut
-from app.services.geo import lookup_pincode
+from app.schemas.schemas import DistrictsGeoJSON, GeoLookupOut, JurisdictionOut
+from app.services.geo import districts_geojson, lookup_pincode
 
 router = APIRouter(prefix="/api/geo", tags=["geo"])
+
+
+@router.get("/districts/geojson", response_model=DistrictsGeoJSON)
+def get_districts_geojson(db: Session = Depends(get_db)):
+    return districts_geojson(db)
 
 
 @router.get("/pincode/{pincode}", response_model=GeoLookupOut)

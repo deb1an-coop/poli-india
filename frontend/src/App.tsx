@@ -3,12 +3,16 @@ import "./App.css";
 import DisclaimerBanner from "./components/DisclaimerBanner";
 import SearchBar from "./components/SearchBar";
 import GraphView from "./components/GraphView";
+import MapView from "./components/MapView";
 import ProfilePanel from "./components/ProfilePanel";
 import JurisdictionPicker from "./components/JurisdictionPicker";
 import type { TreeType } from "./api/types";
 
+type ViewMode = "graph" | "map";
+
 function App() {
   const [treeType, setTreeType] = useState<TreeType>("administrative");
+  const [viewMode, setViewMode] = useState<ViewMode>("graph");
   const [rootPostId, setRootPostId] = useState<number | null>(null);
   const [rootLabel, setRootLabel] = useState<string | null>(null);
   const [selectedPersonId, setSelectedPersonId] = useState<number | null>(null);
@@ -16,6 +20,9 @@ function App() {
 
   function handleSelectPost(postId: number) {
     setRootPostId(postId);
+    // Picking a specific post (e.g. from the map's district picker) only
+    // has a visible effect in the graph view, so land the user there.
+    setViewMode("graph");
   }
 
   function resetToTop() {
@@ -56,11 +63,25 @@ function App() {
             Political (elected) tree
           </button>
         </div>
+        <div className="view-toggle">
+          <button
+            className={viewMode === "graph" ? "active" : ""}
+            onClick={() => setViewMode("graph")}
+          >
+            Graph view
+          </button>
+          <button
+            className={viewMode === "map" ? "active" : ""}
+            onClick={() => setViewMode("map")}
+          >
+            Map view
+          </button>
+        </div>
         <div className="app__breadcrumb">
           {rootLabel && (
             <>
               Viewing from: <strong>{rootLabel}</strong>{" "}
-              {rootPostId !== null && (
+              {rootPostId !== null && viewMode === "graph" && (
                 <button className="link-button" onClick={resetToTop}>
                   reset to top
                 </button>
@@ -71,12 +92,20 @@ function App() {
       </div>
 
       <main className="app__main">
-        <GraphView
-          treeType={treeType}
-          rootPostId={rootPostId}
-          onSelectPerson={setSelectedPersonId}
-          onRootLabel={setRootLabel}
-        />
+        {viewMode === "graph" ? (
+          <GraphView
+            treeType={treeType}
+            rootPostId={rootPostId}
+            onSelectPerson={setSelectedPersonId}
+            onRootLabel={setRootLabel}
+          />
+        ) : (
+          <MapView
+            treeType={treeType}
+            onSelectJurisdiction={setPickerJurisdictionId}
+            onRootLabel={setRootLabel}
+          />
+        )}
         {selectedPersonId !== null && (
           <ProfilePanel
             personId={selectedPersonId}

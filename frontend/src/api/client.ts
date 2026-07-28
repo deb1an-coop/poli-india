@@ -6,6 +6,7 @@ import type {
   PersonProfile,
   SearchResultItem,
   GeoLookup,
+  DistrictsGeoJSON,
   TreeType,
 } from "./types";
 
@@ -29,6 +30,7 @@ export const api = {
   person: (id: number) => getJson<PersonProfile>(`/api/people/${id}`),
   search: (q: string) => getJson<SearchResultItem[]>(`/api/search?q=${encodeURIComponent(q)}`),
   pincode: (pincode: string) => getJson<GeoLookup>(`/api/geo/pincode/${pincode}`),
+  districtsGeoJson: () => getJson<DistrictsGeoJSON>("/api/geo/districts/geojson"),
   submitCorrection: async (payload: {
     entity_type: string;
     entity_id: number;

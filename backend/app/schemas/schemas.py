@@ -139,6 +139,27 @@ class SearchResultItem(BaseModel):
     jurisdiction_id: int | None = None
 
 
+class DistrictFeatureProperties(BaseModel):
+    jurisdiction_id: int
+    name: str
+    state_name: str
+    administrative_post_count: int
+    political_post_count: int
+    centroid_lat: float | None = None
+    centroid_lon: float | None = None
+
+
+class DistrictFeature(BaseModel):
+    type: str = "Feature"
+    properties: DistrictFeatureProperties
+    geometry: dict
+
+
+class DistrictsGeoJSON(BaseModel):
+    type: str = "FeatureCollection"
+    features: list[DistrictFeature]
+
+
 class GeoLookupOut(BaseModel):
     pincode: str
     district_name: str

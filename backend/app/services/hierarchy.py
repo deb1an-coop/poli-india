@@ -33,6 +33,11 @@ def ensure_jurisdiction(
         query = query.filter(Jurisdiction.parent_id == parent.id)
     existing = query.first()
     if existing:
+        # Update any newly-supplied fields (e.g. geo enrichment running after the
+        # narrative seed already created this row) rather than silently dropping them.
+        for key, value in kwargs.items():
+            if value is not None:
+                setattr(existing, key, value)
         return existing
     jurisdiction = Jurisdiction(name=name, level=level, parent_id=parent.id if parent else None, **kwargs)
     db.add(jurisdiction)

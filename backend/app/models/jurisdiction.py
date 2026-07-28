@@ -1,4 +1,4 @@
-from sqlalchemy import ForeignKey, String, Float
+from sqlalchemy import ForeignKey, String, Float, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base
@@ -26,6 +26,9 @@ class Jurisdiction(Base):
 
     centroid_lat: Mapped[float | None] = mapped_column(Float, nullable=True)
     centroid_lon: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # District-level boundary polygon (GeoJSON geometry, not a full Feature), stored as
+    # text since SQLite has no native geometry type. Only populated for level="district".
+    boundary_geojson: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     parent: Mapped["Jurisdiction | None"] = relationship(remote_side=[id], backref="children")
 
